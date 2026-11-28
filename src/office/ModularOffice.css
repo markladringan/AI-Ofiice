@@ -1,0 +1,494 @@
+.modular-office {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.modular-office:not(.build-mode) { min-height: 0; }
+
+.modular-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  cursor: grab;
+  touch-action: none;
+}
+
+.modular-office:not(.build-mode) .modular-viewport { background: #766b89; }
+
+.modular-viewport.panning,
+.modular-viewport.panning .modular-room-select { cursor: grabbing; user-select: none; }
+
+.modular-navigation {
+  position: absolute;
+  z-index: 6;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid #d8dfd8;
+  border-radius: 7px;
+  color: #425a54;
+  background: #fffdf9ed;
+  box-shadow: 0 2px 10px #23392a1a;
+  font-size: 11px;
+}
+
+.modular-navigation span { padding: 0 6px; }
+
+.modular-navigation button {
+  min-width: 30px;
+  height: 28px;
+  border: 1px solid #d8dfd8;
+  border-radius: 4px;
+  color: #28594f;
+  background: #fff;
+  font-weight: 700;
+}
+
+.modular-navigation button:hover,
+.modular-navigation button.active { background: #e4f2ec; }
+
+@media (max-width: 850px) {
+  .modular-navigation span { display: none; }
+}
+
+.modular-stage {
+  position: relative;
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  gap: 0;
+  align-content: start;
+  justify-content: start;
+  padding: 16px;
+  background: #fff;
+  transform-origin: 0 0;
+}
+
+.modular-office:not(.build-mode) .modular-stage { z-index: 1; background: transparent; }
+
+.city-environment { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.city-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+.modular-people-layer {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.modular-slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.modular-office:not(.build-mode) .modular-slot:not(.occupied) { background: transparent; }
+
+.modular-office.build-mode .modular-slot:not(.occupied) {
+  border: 1px dashed #d9e1dc;
+}
+
+.modular-slot.drop-target {
+  background: #e8f3ec;
+  box-shadow: inset 0 0 0 4px #5ab297;
+}
+
+.modular-slot-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #9aaba2;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.modular-room {
+  position: absolute;
+  inset: 0;
+  background: #e98730 url('/rooms/floor.png') 0 0 / 100% 100% no-repeat;
+}
+
+.modular-room.floor-only { --furniture-offset: -5%; }
+
+.modular-room.has-wallpaper::before {
+  position: absolute;
+  inset: 0 0 52%;
+  z-index: 0;
+  background: #393452 url('/rooms/wallpaper.png') 0 0 / 100% auto no-repeat;
+  border-bottom: 4px solid #303659;
+  content: '';
+  pointer-events: none;
+}
+
+.modular-room::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 1px solid #26345940;
+  content: '';
+  pointer-events: none;
+}
+
+.modular-room-select {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: grab;
+}
+
+.modular-room-select:active { cursor: grabbing; }
+
+.modular-room-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: translateY(var(--furniture-offset, 0%));
+  pointer-events: none;
+}
+
+.modular-room-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.modular-wall-edge,
+.modular-wall-bottom,
+.modular-wall-divider {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.modular-wall-edge.top {
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7%;
+  background: linear-gradient(to bottom, #152440 0 8%, #9aadd4 8% 19%, #6984b5 19% 53%, #415b8b 53% 79%, #233960 79% 92%, #142743 92%);
+}
+
+.modular-wall-edge.left,
+.modular-wall-edge.right {
+  top: 0;
+  bottom: 0;
+  width: 5%;
+}
+
+.modular-room.has-top-edge .modular-wall-edge.left,
+.modular-room.has-top-edge .modular-wall-edge.right {
+  top: 7%;
+}
+
+.modular-wall-edge.left {
+  left: 0;
+  background: linear-gradient(to right, #162743 0 13%, #9eafd4 13% 28%, #6e87b6 28% 73%, #3d5787 73% 91%, #152846 91%);
+}
+
+.modular-wall-edge.right {
+  right: 0;
+  background: linear-gradient(to left, #162743 0 13%, #9eafd4 13% 28%, #6e87b6 28% 73%, #3d5787 73% 91%, #152846 91%);
+}
+
+.modular-wall-bottom {
+  inset: 0;
+}
+
+.modular-wall-bottom.inset-left,
+.modular-wall-divider.horizontal.inset-left { left: 5%; }
+
+.modular-wall-bottom.inset-right,
+.modular-wall-divider.horizontal.inset-right { right: 5%; }
+
+.modular-wall-bottom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.modular-wall-divider.vertical {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 5%;
+  background: linear-gradient(to left, #162743 0 13%, #9eafd4 13% 28%, #6e87b6 28% 73%, #3d5787 73% 91%, #152846 91%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 61%, transparent 61% 77%, #000 77%);
+  mask-image: linear-gradient(to bottom, #000 0 61%, transparent 61% 77%, #000 77%);
+}
+
+.modular-wall-divider.vertical.left {
+  left: 0;
+  right: auto;
+  background: linear-gradient(to right, #162743 0 13%, #9eafd4 13% 28%, #6e87b6 28% 73%, #3d5787 73% 91%, #152846 91%);
+}
+
+.modular-wall-divider.horizontal {
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 0 42%, transparent 42% 58%, #000 58%);
+  mask-image: linear-gradient(to right, #000 0 42%, transparent 42% 58%, #000 58%);
+}
+
+.modular-wall-divider.horizontal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.modular-door {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.modular-door.vertical {
+  top: 61%;
+  right: 0;
+  width: 5%;
+  height: 16%;
+  background: url('/rooms/side-door.svg') left center / 200% 100% no-repeat;
+}
+
+.modular-door.vertical.left {
+  left: 0;
+  right: auto;
+  background-position: right center;
+}
+
+.modular-door.horizontal {
+  inset: 0;
+}
+
+.modular-door.horizontal.inset-left { left: 5%; }
+.modular-door.horizontal.inset-right { right: 5%; }
+
+.modular-door.horizontal::before {
+  position: absolute;
+  bottom: 0;
+  left: 42%;
+  width: 16%;
+  height: 11%;
+  background: url('/rooms/front-door.svg') center / 100% 100% no-repeat;
+  content: '';
+}
+
+.modular-room-select:hover img,
+.modular-room-select.selected img {
+  filter: drop-shadow(0 0 6px #81bbb0) drop-shadow(0 0 2px #46bdb9);
+}
+
+.modular-room-select:focus-visible {
+  outline: 3px solid #287d72;
+  outline-offset: 2px;
+}
+
+.modular-sign {
+  position: absolute;
+  z-index: 2;
+  top: 5%;
+  left: 50%;
+  max-width: 85%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  border: 1px solid #e7d6be;
+  border-radius: 5px;
+  padding: 3px 7px;
+  color: #49382e;
+  background: #fff8e8f2;
+  box-shadow: 0 2px 6px #24140926;
+  font-size: clamp(10px, 1vw, 13px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.modular-agent {
+  position: absolute;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  transform: translate(-50%, -88%);
+  transition: left 1.45s linear, top 1.45s linear, transform .2s ease;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.modular-agent.active { transition: none; }
+.modular-agent.front-of-table { z-index: 3; }
+
+.modular-seat-target {
+  position: absolute;
+  z-index: 0;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #f5fff9;
+  border-radius: 50%;
+  padding: 0;
+  background: #2a9b8655;
+  box-shadow: 0 0 0 2px #236c65a8;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.modular-seat-target:hover,
+.modular-seat-target:focus-visible {
+  background: #58d4b199;
+  box-shadow: 0 0 0 4px #236c65;
+  outline: none;
+}
+
+.modular-furniture-front {
+  position: absolute;
+  pointer-events: none;
+}
+
+.modular-furniture-front img {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.modular-furniture-front.lounge .sofa-left { clip-path: inset(56% 48% 41% 33%); }
+.modular-furniture-front.lounge .sofa-right { clip-path: inset(56% 28% 41% 52%); }
+.modular-furniture-front.lounge .left-chair { clip-path: polygon(20% 62%, 30% 62%, 32% 65%, 30% 69%, 21% 69%, 19% 66%); z-index: 0; }
+.modular-furniture-front.lounge .right-chair { clip-path: polygon(73% 62%, 83% 62%, 85% 65%, 84% 69%, 74% 69%, 71% 66%); z-index: 0; }
+.modular-furniture-front.department .top-left { clip-path: polygon(33% 45%, 39% 45%, 41% 47%, 41% 51%, 39% 54%, 38% 55%, 33% 55%, 32% 53%, 30% 51%, 30% 48%); }
+.modular-furniture-front.manager .desk-front { clip-path: inset(42% 23% 32% 23%); z-index: 4; }
+.modular-furniture-front.department .top-right { clip-path: polygon(69% 45%, 75% 45%, 77% 48%, 77% 51%, 75% 54%, 74% 55%, 69% 55%, 68% 54%, 66% 51%, 66% 48%); }
+.modular-furniture-front.department .front-desk { clip-path: polygon(49% 69%, 55% 69%, 58% 71%, 58% 75%, 56% 78%, 48% 78%, 46% 75%, 46% 71%); }
+.modular-furniture-front.planning .meeting-left { clip-path: polygon(34% 65%, 41% 65%, 43% 67%, 43% 76%, 41% 78%, 34% 78%, 32% 76%, 32% 67%); }
+.modular-furniture-front.planning .meeting-center { clip-path: polygon(48% 65%, 55% 65%, 57% 67%, 57% 76%, 55% 78%, 48% 78%, 46% 76%, 46% 67%); }
+.modular-furniture-front.planning .meeting-right { clip-path: polygon(62% 65%, 69% 65%, 71% 67%, 71% 76%, 69% 78%, 62% 78%, 60% 76%, 60% 67%); }
+.modular-furniture-front.planning .meeting-left,
+.modular-furniture-front.planning .meeting-center,
+.modular-furniture-front.planning .meeting-right { z-index: 4; }
+.modular-furniture-front.planning .rear-left { clip-path: inset(56% 57% 37% 32%); z-index: 0; }
+.modular-furniture-front.planning .rear-center { clip-path: inset(56% 43% 37% 46%); z-index: 0; }
+.modular-furniture-front.planning .rear-right { clip-path: inset(56% 29% 37% 60%); z-index: 0; }
+.modular-furniture-front.pantry .left-chair { clip-path: polygon(35% 69%, 42% 69%, 44% 72%, 43% 76%, 35% 76%, 33% 73%); z-index: 0; }
+.modular-furniture-front.pantry .right-chair { clip-path: polygon(60% 69%, 67% 69%, 69% 73%, 67% 76%, 59% 76%, 58% 72%); z-index: 0; }
+.modular-chair-layer.settling { animation: modular-chair-settle .34s ease-out both; }
+
+.modular-agent.walking { z-index: 5; transform: translate(-50%, -50%); animation: modular-walk-bob .4s steps(2, end) infinite alternate; }
+.modular-agent.walking.approaching-seat { transform: translate(-50%, -88%); }
+
+.modular-agent-sprite {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.modular-agent.sitting.across-table .modular-agent-sprite { clip-path: inset(0 0 30% 0); }
+
+.modular-agent-sprite.walking { animation: modular-stride .44s steps(1, end) infinite; }
+.modular-agent.settling .modular-agent-sprite {
+  transform-origin: center bottom;
+  animation: modular-sit .28s ease-out both;
+}
+
+@keyframes modular-sit {
+  from { transform: translateY(-7px) scaleY(1.09); }
+  to { transform: translateY(0) scaleY(1); }
+}
+
+@keyframes modular-chair-settle {
+  0% { translate: 0 -2px; }
+  65% { translate: 0 2px; }
+  100% { translate: 0 0; }
+}
+
+@keyframes modular-stride {
+  0%, 49% { background-position: var(--sprite-x) 0%; }
+  50%, 100% { background-position: var(--sprite-x) 50%; }
+}
+
+@keyframes modular-walk-bob {
+  from { translate: 0 0; }
+  to { translate: 0 -2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modular-agent { transition: none; }
+  .modular-agent.walking { animation: none; }
+  .modular-agent-sprite.walking { animation: none; background-position: var(--sprite-x) 50%; }
+  .modular-agent.settling .modular-agent-sprite,
+  .modular-furniture-front img.settling { animation: none; }
+}
+
+.modular-agent:hover,
+.modular-agent.selected {
+  filter: drop-shadow(0 0 5px #58e4d5);
+}
+
+.modular-agent-status {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #20314a;
+  border-radius: 50%;
+  background: #aeb8bd;
+}
+
+.modular-agent-status.status-running,
+.modular-agent-status.status-reviewing {
+  background: #62d9a9;
+}
+
+.modular-agent-status.status-queued,
+.modular-agent-status.status-waiting {
+  background: #e6bc65;
+}
+
+.modular-agent-status.status-blocked {
+  background: #e9756a;
+}
+
+.modular-speech {
+  position: absolute;
+  left: 72%;
+  top: -19px;
+  border: 2px solid #26324a;
+  padding: 0 4px;
+  color: #26324a;
+  background: #f9e9d6;
+  font-size: 10px;
+  line-height: 13px;
+  white-space: nowrap;
+}
+

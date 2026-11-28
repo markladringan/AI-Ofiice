@@ -1,0 +1,75 @@
+.illustrated-office {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.illustrated-artboard {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+
+.illustrated-artboard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.illustrated-room {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.illustrated-room:hover,
+.illustrated-room.selected {
+  outline: 3px solid #38a998;
+  outline-offset: -3px;
+  background: #38a99817;
+}
+
+.illustrated-agent {
+  position: absolute;
+  z-index: 2;
+  width: 36px;
+  height: 48px;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  image-rendering: pixelated;
+  transform: translate(-50%, -90%);
+  transition: left 2.7s linear, top 2.7s linear;
+  cursor: pointer;
+}
+
+.illustrated-agent:hover,
+.illustrated-agent.selected {
+  filter: drop-shadow(0 0 4px #25a994);
+}
+
+.illustrated-speech {
+  position: absolute;
+  left: 22px;
+  top: -13px;
+  min-width: 25px;
+  height: 18px;
+  padding: 0 4px;
+  color: #1e2b3c;
+  background: #fff8eb;
+  border: 2px solid #253047;
+  font-size: 10px;
+  line-height: 13px;
+}
